@@ -364,6 +364,11 @@ public final class JustLoginVelocity {
      * whose current connection is that server. On an initial join that silently drops the token (returns
      * false); with other players online it goes out over someone else's connection and Paper rejects the
      * identity mismatch.
+     *
+     * <p>Proxy-side auth-server lockdown does not depend on this send: Mojang-verified players are already
+     * in {@code authenticatedPlayers} from {@link #onGameProfileRequest}, which must happen before
+     * {@link #onServerPreConnect} so they can skip the auth server. A failed send only means the backend does
+     * not auto-login the player there (Paper stays fail-closed in {@code AWAITING_PROXY}), so it is logged.
      */
     @Subscribe
     public void onServerPostConnect(ServerPostConnectEvent event) {
